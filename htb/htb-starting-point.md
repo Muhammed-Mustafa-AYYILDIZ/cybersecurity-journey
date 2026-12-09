@@ -28,3 +28,17 @@ No flags here, only the tools and ideas.
   is set up this way, anyone can connect without a password and read
   files. This is a misconfiguration, not a real password bypass.
 - **Tools / commands:** `nmap`, `ftp`, `ls -a`, `get`.
+
+## Appointment (Tier 1)
+
+- **Service / port:** Port 80 open -> a web login page.
+- **How I got in:** Scanned with `nmap -sV` first to see what service
+  was running. Found a login form, then used SQL Injection in the
+  username field: `admin'#` (with any password) to bypass the login.
+- **What I learned:** The login query was probably built by joining
+  the username directly into SQL text. Adding `'` breaks out of the
+  string, and `#` comments out the rest of the query (including the
+  password check), so the database just checks if a user named
+  `admin` exists and logs you in.
+- **Tools / commands:** `nmap -sV`, browser, SQL injection payload
+  in the login form.
